@@ -39,7 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
       try {
-        const res = await fetch("http://localhost:3001/users/profile", {
+        const res = await fetch("http://https://barberadmin-back-production.up.railway.app/users/profile", {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) throw new Error("Token inválido");
@@ -57,7 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = async (token: string) => {
     localStorage.setItem("token", token);
     try {
-      const res = await fetch("http://localhost:3001/users/profile", {
+      const res = await fetch("http://https://barberadmin-back-production.up.railway.app/users/profile", {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) throw new Error("Error al obtener perfil");

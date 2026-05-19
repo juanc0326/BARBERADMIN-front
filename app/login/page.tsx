@@ -11,7 +11,7 @@ export default function Login() {
   const handleSubmit = async (e: React.MouseEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch("http://localhost:3001/auth/login", {
+      const res = await fetch("http://https://barberadmin-back-production.up.railway.app/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),

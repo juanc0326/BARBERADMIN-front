@@ -34,7 +34,7 @@ export default function ModalPago({ cita, isOpen, onClose, onSuccess, serviciosD
   const handlePagar = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`http://localhost:3001/contabilidad/pagar-cita/${cita.id}`, {
+      const res = await fetch(`http://https://barberadmin-back-production.up.railway.app/contabilidad/pagar-cita/${cita.id}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ precio, porcentajeComision, metodoPago, propina: Number(propina), puntos, barberoId })

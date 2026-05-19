@@ -30,9 +30,9 @@ interface ResumenDia {
   totalCitas: number;
 }
 
-const API_CITAS     = 'http://localhost:3001/citas';
-const API_BARBEROS  = 'http://localhost:3001/barberos';
-const API_SERVICIOS = 'http://localhost:3001/servicios';
+const API_CITAS     = 'http://https://barberadmin-back-production.up.railway.app/citas';
+const API_BARBEROS  = 'http://https://barberadmin-back-production.up.railway.app/barberos';
+const API_SERVICIOS = 'http://https://barberadmin-back-production.up.railway.app/servicios';
 
 const DURACIONES: Record<string, number> = {
   CORTE: 30, BARBA: 30, 'CORTE + BARBA': 60, CEJAS: 15, OTRO: 30,
@@ -47,6 +47,14 @@ function generarSlots() {
   }
   return slots;
 }
+
+const esHoraPasada = (slot: string, fechaSeleccionada: Date) => {
+  const ahora = new Date();
+  const [h, m] = slot.split(':').map(Number);
+  const fechaSlot = new Date(fechaSeleccionada);
+  fechaSlot.setHours(h, m, 0, 0);
+  return fechaSlot < ahora;
+};
 const SLOTS = generarSlots();
 
 function formatFecha(fecha: Date) {

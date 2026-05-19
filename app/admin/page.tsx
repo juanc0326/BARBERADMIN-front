@@ -17,7 +17,7 @@ interface Servicio {
   activo: boolean;
 }
 
-const API = 'http://localhost:3001'; // ✅ CORREGIDO
+const API = 'http://https://barberadmin-back-production.up.railway.app'; // ✅ CORREGIDO
 
 export default function AdminPage() {
   const { logout } = useAuth();

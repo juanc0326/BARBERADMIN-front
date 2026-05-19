@@ -6,7 +6,7 @@ interface Barbero { id: number; name: string; }
 interface Servicio { id: number; nombre: string; precio: number; }
 interface Cita { id: number; clienteNombre: string; barbero: string; servicio: string; fechaHora: string; estado?: string; }
 
-const API = "http://localhost:3001";
+const API = "http://https://barberadmin-back-production.up.railway.app";
 
 function generarSlots() {
   const slots: string[] = [];

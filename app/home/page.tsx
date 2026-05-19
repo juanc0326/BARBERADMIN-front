@@ -43,7 +43,7 @@ export default function Home() {
     const token = localStorage.getItem("token");
     if (!token) { window.location.href = "/login"; return; }
 
-    fetch("http://localhost:3001/users/profile", {
+    fetch("http://https://barberadmin-back-production.up.railway.app/users/profile", {
       headers: { Authorization: `Bearer ${token}` },
     })
     .then(res => {
@@ -60,7 +60,7 @@ export default function Home() {
 
   useEffect(() => {
     if (!user) return;
-    fetch("http://localhost:3001/citas")
+    fetch("http://https://barberadmin-back-production.up.railway.app/citas")
       .then(res => res.json())
       .then(data => setCitas(Array.isArray(data) ? data : []))
       .catch(() => setCitas([]));
